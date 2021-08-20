@@ -32,26 +32,30 @@
 	<link rel="stylesheet" href="css/animate.min.css">
 	<link rel="stylesheet" href="css/owl.carousel.css">
 	<link rel="stylesheet" href="css/main.css">
+	<link rel="stylesheet" href="style.css">
 	<link rel="icon" href="img/favicon.ico" type="image/x-icon">
 	<style>
+
 		@media screen and (min-width: 1080px) {
 			#x {
 				margin-top: -110px;
 			}
 
 			#y {
-				margin-left: 120px;
+				/* margin-left: 120px; */
 			}
 
 			#z {
 				margin-top: 200px;
 			}
 		}
-		#mobile-nav-toggle { 
+
+		#mobile-nav-toggle {
 			right: 100px;
 
 		}
 	</style>
+	<script src="https://kit.fontawesome.com/66aa7c98b3.js" crossorigin="anonymous"></script>
 </head>
 
 <body style="overflow-x: hidden;">
@@ -80,21 +84,47 @@
 		<div class="container">
 			<div class="row fullscreen align-items-center justify-content-between" id="x">
 				<div class="col-lg-6 col-md-6 banner-left" id="z">
-					<span id="typed"></span>
+					<span style="padding: 15px" id="typed"></span>
 
-					<h1>Purvil Jain</h1>
+					<!-- <h1>Purvil Jain</h1> -->
 					<p>
-						Energetic software engineer with 12 months industry experience developing robust code for
-						high-volume businesses.
+						I'm currently pursuing my Masters of Science in Computer Science at the University of Southern California.
 					</p>
 					<!-- <a href="resume.pdf" class="primary-btn text-uppercase" download>Download Resume</a> -->
 					<a href="https://drive.google.com/file/d/1u8WDmJNlX9hKqfpxKiVbdeqRXnncGLJs/view?usp=sharing"
 						target="_blank" class="primary-btn text-uppercase" data-aos="fade-up-right"
 						data-aos-easing="ease-in-back" data-aos-duration="1200" data-aos-delay="300"
 						data-aos-offset="0">View Resume</a>
+					<!-- <div class="single-footer-widget"> -->
+					<!-- <h4>Follow Me</h4> -->
+					<br>
+					<br>
+					<p>Let us be social, Follow me and drop a message</p>
+					<!-- <div class="social-menu">
+
+					</div> -->
+					<div class="social-menu">
+						<ul>
+							<li><a href="https://github.com/purviljain" target="blank"><i class="fab fa-github"></i></i></a></li>
+							<li><a href="https://www.instagram.com/purviljain/" target="blank"><i class="fab fa-instagram"></i></a></li>
+							<li><a href="https://www.linkedin.com/in/purviljain/" target="blank"><i class="fab fa-linkedin-in"></i></a></li>
+							<li><a href="https://www.facebook.com/purvil.jain" target="blank"><i class="fab fa-facebook" target="blank"></i></a></li>
+							<li><a href="https://twitter.com/thepurviljain" target="blank"><i class="fab fa-twitter" target="blank"></i></a></li>
+						</ul>
+						<!-- <a href="https://www.facebook.com/purvil.jain" target="_blank"><i
+								class="fa fa-facebook"></i></a>
+						<a href="https://twitter.com/Purvil_Jain98" target="_blank"><i class="fa fa-twitter"></i></a>
+						<a href="https://www.linkedin.com/in/purvil-jain-56684714b/" target="_blank"><i
+								class="fa fa-linkedin"></i></a>
+						<a href="https://www.instagram.com/purviljain/" target="_blank"><i
+								class="fa fa-instagram"></i></a>
+						<a href="https://github.com/purviljain" target="_blank"><i class="fa fa-github"></i></a> -->
+					</div>
+					<!-- </div> -->
+
 				</div>
-				<div class="col-lg-6 col-md-6 banner-right d-flex align-self-end">
-					<img class="img-fluid" src="img/dp.png" id="y" data-aos="fade-in" data-aos-easing="ease-in-back"
+				<div class="col-lg-6 col-md-6 banner-right d-flex " style="margin: auto !important;">
+					<img class="img-fluid" src="img/dp3.png" id="y" data-aos="fade-in" data-aos-easing="ease-in-back"
 						data-aos-duration="1200" data-aos-offset="0" alt="">
 				</div>
 			</div>
@@ -211,15 +241,15 @@
 					<p>Projects Completed</p>
 				</div>
 				<div class="col-lg-3 col-md-6 single-fact">
-					<h1 class="counter">223</h1>
-					<p>Cups of Coffee</p>
+					<h1 class="counter">1</h1>
+					<p>Work Experience (years)</p>
 				</div>
 				<div class="col-lg-3 col-md-6 single-fact">
 					<h1 class="counter">2</h1>
 					<p>Internships</p>
 				</div>
 				<div class="col-lg-3 col-md-6 single-fact">
-					<h1 class="counter">9.77</h1>
+					<h1 class="counter">9.79</h1>
 					<p>CGPA</p>
 				</div>
 			</div>
@@ -232,8 +262,8 @@
 			<div class="row d-flex justify-content-center">
 				<div class="menu-content pb-70 col-lg-8">
 					<div class="title text-center">
-						<h1 class="mb-10" data-aos="zoom-in-down" data-aos-duration="1200">Extra Curricular activities<span
-								id="typed34"></span></h1>
+						<h1 class="mb-10" data-aos="zoom-in-down" data-aos-duration="1200">Extra Curricular
+							activities<span id="typed34"></span></h1>
 						<p>Don't ruin a good today by thinking about a bad yesterday. Let it go.</p>
 					</div>
 				</div>
@@ -617,12 +647,12 @@
 			return ((elemBottom >= docViewTop) && (elemTop <= docViewBottom) && (elemBottom <= docViewBottom) && (elemTop >= docViewTop));
 		}
 		var typed = new Typed('#typed', {
-			strings: ['<h6>Hello World</h6>', '<h6>Welcome to my profile</h6>'],
+			strings: ['<h3> Hello World! Welcome to my profile</h3>'],
 			typeSpeed: 100,
 			backSpeed: 40,
 			showCursor: false,
-			loop: true,
-			loopCount: 2
+			// loop: true,
+			// loopCount: 2
 		});
 		$(document).ready(function () {
 			once = 1;
