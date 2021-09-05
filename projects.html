@@ -32,6 +32,8 @@
     <link rel="stylesheet" href="css/owl.carousel.css">
     <link rel="stylesheet" href="css/main.css">
     <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
 </head>
 <style type="text/css">
     html,
@@ -111,7 +113,7 @@
             <div class="filters" data-aos="flip-left" data-aos-duration="1200">
                 <ul>
                     <li class="active" id="all_list_item" data-filter="*">All</li>
-                    <li data-filter=".ml">Machine learning<web">
+                    <li data-filter=".ml" id="ml_list_item">Machine learning<web">
                     <li data-filter=".web" id="web_list_item">Web development</li>
                     <li data-filter=".android">Android Development</li>
                     <!-- <li data-filter=".printing">Wordpress</li> -->
@@ -438,11 +440,20 @@
 
     <script src="https://cdn.rawgit.com/michalsnik/aos/2.1.1/dist/aos.js"></script>
     <script>
-        function myFunction() {
-            // alert(document.getElementById("all_list_item"))
-            document.getElementById("all_list_item").click(); // Click on the checkbox
-        }
-        myFunction();
+        $( document ).ready(function() {
+    console.log( "ready!" );
+    $('#web_list_item').click();
+    $('#all_list_item').click();
+});
+        // document.onload = function() {
+        //     alert('click')
+        //     document.getElementById("web_list_item").click();
+        // } 
+        // function myFunction() {
+        //     // alert(document.getElementById("all_list_item"))
+        //     document.getElementById("all_list_item").click(); // Click on the checkbox
+        // }
+        // myFunction();
             AOS.init({
                 easing: 'ease-in-quad',
             });
