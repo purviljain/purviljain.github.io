@@ -1,0 +1,231 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+body {
+  box-sizing: border-box;
+  max-width: 1200px;
+  font-family: "Roboto Mono";
+}
+
+section {
+  margin: 0px;
+  padding: 0px;
+}
+
+/* Header */
+header {
+  display: flow-root;
+}
+
+.navigation {
+  margin: auto;
+  width: 1239px;
+  /* padding: 25.6px; */
+  /* float: right; */
+  /* margin-right: 5em; */
+  padding: 20px;
+  top: 0px;
+  font-size: 14px;
+  background-color: white;
+  position: fixed;
+}
+
+.navigation a {
+  text-decoration: none;
+  color: black;
+  padding: 15px;
+}
+
+/* .navigation a:hover {
+  color: #b5904b;
+} */
+
+.logo {
+  color: #b5904b;
+  float: left;
+  margin-right: 575px;
+  margin-left: 100px;
+  font-weight: 600;
+}
+
+.center-section {
+  background-image: url("image3.png");
+  /* width: 1200px; */
+  height: 650px;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.center-text {
+  color: white;
+  margin: auto;
+  font-size: 35px;
+  letter-spacing: 12px;
+  text-align: center;
+  padding-bottom: 300px;
+  padding-top: 200px;
+  font-family: 'Garamond, sans-serif';
+}
+.center-text p {
+  padding-bottom: 17px;
+  font-weight: 500;
+}
+
+.middle-section {
+  padding: 60px 55px 10px 55px;
+  height: 650px;
+  color: white;
+}
+
+.services-card {
+  background-image: url("flower.png");
+  float: left;
+  width: 340px;
+  height: 500px;
+  background-position: top;
+}
+
+.content {
+  padding: 80px;
+}
+
+.topContent {
+  color: white; 
+  font-size: 30px; 
+  letter-spacing: 13px;
+  text-align: center; 
+  padding-bottom: 4px; 
+  padding-top: 58px;
+  margin-left: -30px;
+}
+
+.middleContent {
+  color: white; 
+  font-size: 18px; 
+  text-align: center; 
+  padding-top: 70px; 
+  letter-spacing:3px;
+  margin-left: -14px;
+  margin-right: -15px;
+  line-height: 35px;
+  /* letter-spacing: 3px; */
+  font-weight: 200;
+}
+
+.image-card {
+  float: right;
+  /* padding-left: 10px; */
+}
+
+.image-card img {
+  height: 500px;
+  width: 680px;
+  /* padding: 30px; */
+}
+
+.discover-btn {
+  background-color: #AF9453;
+  color: white;
+  margin-top: 50px;
+  margin-left: -33px;
+  padding: 12px;
+  font-size: 12px;
+  font-family: inherit;
+  align-items: center;
+  border: 1px solid white;
+  width: 250px;
+  letter-spacing: 2px;
+}
+
+#quote {
+  font-family: 'Montagu Slab', 'serif';
+  font-size: 90px;
+  margin-bottom: -10px;
+}
+
+.third-section {
+  width: 700px;
+  font-size: 30px;
+  text-align: center;
+  margin-left: 300px;
+  padding-bottom: 20px;
+  letter-spacing: 3px;
+  display: block;
+}
+
+.fourth-section {
+  background-image: url("image2.png");
+  width: 1090px;
+  height: 700px;
+  margin-top: 135px;
+  margin-left: 60px;
+  padding-left: 689px;
+  padding-top: 40px;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#gallery-card {
+  float: right;
+  background-image: url("flower.png");
+  float: left;
+  width: 340px;
+  height: 500px;
+  background-position: top;
+}
+
+.footer {
+  width: 1090px;
+  height: 250px;
+  margin-top: 120px;
+  /* padding-bottom: 50px; */
+  margin-left: 60px;
+  padding-right: 55px;
+  background-color: #AF9453;
+  float: left;
+  position: absolute;
+  color: white;
+  line-height: 24px;
+}
+
+.footer div {
+  margin-top: 50px;
+  padding-top: 10px;
+  float: left;
+  padding-left: 20px;
+}
+
+#address {
+  /* border-right: 2px solid white; */
+  margin-left: 115px;
+  padding-right: 30px;
+}
+
+#contact {
+  /* border-right: 2px solid white; */
+  padding-right: 25px;
+  padding-left: 24px;
+}
+
+#extraSpace {
+  padding: 205px;
+}
+
+.border {
+  border-right: 1px solid white;
+  height: 60px;
+  margin-top: 65px !important;
+}
+
+.consultation {
+  width: auto; 
+  margin-left: 90px; 
+  margin-top: 92px;
+}
