@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL('/', Astro.site);
+const image = new URL('/profile.png', Astro.site);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Purvil Jain',
+  jobTitle: 'Senior Software Engineer',
+  worksFor: { '@type': 'Organization', name: 'Tesla' },
+  url: canonical.href,
+  image: image.href,
+  email: 'mailto:jainpurvil98@gmail.com',
+  homeLocation: { '@type': 'Place', name: 'San Jose, CA' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of Southern California' },
+    { '@type': 'CollegeOrUniversity', name: 'University of Mumbai' },
+  ],
+  sameAs: ['https://github.com/purviljain', 'https://www.linkedin.com/in/purviljain'],
+  description,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Purvil Jain" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Purvil Jain" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:alt" content="Portrait of Purvil Jain" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-zinc-900 focus:px-3 focus:py-2"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>
