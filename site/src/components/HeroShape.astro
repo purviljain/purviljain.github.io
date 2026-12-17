@@ -1,0 +1,34 @@
+<div class="shape-host relative mt-2 h-24 w-24 shrink-0" data-parallax="0.016" aria-hidden="true">
+  <div class="gem absolute top-1 right-0">
+    <i></i><i></i><i></i>
+  </div>
+  <canvas id="hero-shape" class="absolute inset-0 h-full w-full opacity-0"></canvas>
+</div>
+
+<script>
+  const canvas = document.querySelector('#hero-shape');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas instanceof HTMLCanvasElement && !reduce && canvas.dataset.booted !== '1') {
+    canvas.dataset.booted = '1';
+    const host = canvas.parentElement;
+
+    const boot = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      boot.disconnect();
+      void mount();
+    }, { rootMargin: '120px' });
+    boot.observe(canvas);
+
+    async function mount() {
+      try {
+        const { mountHeroShape } = await import('../scripts/hero-shape');
+        const ok = mountHeroShape(canvas);
+        if (!ok) return;
+        canvas.classList.remove('opacity-0');
+        host?.querySelector('.gem')?.classList.add('is-hidden');
+      } catch (error) {
+        console.error('Hero shape failed to load', error);
+      }
+    }
+  }
+</script>
