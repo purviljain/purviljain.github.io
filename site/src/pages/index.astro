@@ -12,72 +12,49 @@ const jobs = [
     company: 'Tesla',
     dates: 'Jun 2023 — Present',
     current: true,
-    points: [
-      'Develop the planning module for 5+ new lines across multiple products at Tesla Gigafactories worldwide.',
-      'Improve line efficiency by cutting service times 40% and eliminating Kafka consumer lag.',
-      'Reduce factory downtime by solving car sequencing for main lines and 30+ sub-assembly lines.',
-    ],
+    summary: 'Planning for new Gigafactory lines, with less downtime and lag.',
   },
   {
     role: 'Software Engineer Intern',
     company: 'Tesla',
     dates: 'Jan 2023 — May 2023',
     current: false,
-    points: [
-      'Built Hawkeye, an inventory visualization platform that cut Gigafactory General Assembly downtime by 15%.',
-      'Added 3D models of cars and manufacturing sublines so factory data was easier to read.',
-    ],
+    summary: 'Built Hawkeye to visualize inventory and cut assembly downtime.',
   },
   {
     role: 'Software Engineer Intern',
     company: 'Verveware',
     dates: 'Aug 2022 — Dec 2022',
     current: false,
-    points: [
-      'Automated infrastructure with AWS CDK so a full environment stands up within 30 minutes.',
-      'Added a roles and permissions hierarchy in Vervecare for company admins and managers.',
-    ],
+    summary: 'Stood up AWS infrastructure and added roles in Vervecare.',
   },
   {
     role: 'Software Engineer Intern',
     company: 'UiPath',
     dates: 'May 2022 — Aug 2022',
     current: false,
-    points: [
-      'Built a Golang resource calculator for hardware needs across 12+ core services.',
-      'Shipped a parallel test plugin with 92.5% coverage on SonarCloud.',
-      'Created an Azure deployment pipeline that cut production debugging time by 70%.',
-    ],
+    summary: 'Golang hardware calculator and faster Azure production deploys.',
   },
   {
     role: 'Software Engineer',
     company: 'Marshall School of Business, USC',
     dates: 'Aug 2021 — May 2022',
     current: false,
-    points: [
-      'Built a web app ranking the top 22 U.S. business schools and storing faculty research.',
-      'Wrote Selenium jobs that tripled how often the production database could be updated.',
-    ],
+    summary: 'Ranked top U.S. business schools and sped research updates.',
   },
   {
     role: 'Software Engineer',
     company: 'Uplara',
     dates: 'May 2020 — Jun 2021',
     current: false,
-    points: [
-      'Implemented fit recommendations across 500+ clothing brands without storing personal data.',
-      'Led a data team of 6. Labeling tools raised accurate labels per day by 50% on 10M+ live records.',
-    ],
+    summary: 'Fit suggestions across 500+ brands, without storing personal data.',
   },
   {
     role: 'Full-Stack Developer Intern',
     company: 'Phionike Solutions',
     dates: 'Jan 2018 — Nov 2018',
     current: false,
-    points: [
-      'Rebuilt the company website and APIs, increasing online presence by 30%.',
-      'Turned designs from 4 teams into web and mobile apps for 10+ clients.',
-    ],
+    summary: 'Rebuilt the company site and shipped client web and mobile apps.',
   },
 ];
 
@@ -156,13 +133,13 @@ const projects = [
     <section class="bento flex h-full flex-col p-5 sm:p-8 lg:col-span-7 lg:row-span-2">
       <div class="flex items-start justify-between gap-4">
         <img
-          src="/profile.png"
+          src="/profile.jpg"
           alt="Purvil Jain"
-          width="428"
-          height="545"
+          width="640"
+          height="640"
           fetchpriority="high"
           decoding="async"
-          class="h-32 w-24 rounded-2xl object-cover object-[center_12%] ring-1 ring-white/15 sm:h-40 sm:w-32"
+          class="h-32 w-32 rounded-2xl object-cover ring-1 ring-white/15 sm:h-36 sm:w-36"
         />
         <div class="gem mt-4 mr-1 shrink-0" aria-hidden="true">
           <i></i><i></i><i></i>
@@ -225,7 +202,7 @@ const projects = [
 
     <section class="bento p-5 sm:p-8 lg:col-span-12" aria-labelledby="experience-heading">
       <h2 id="experience-heading" class="text-[11px] font-medium tracking-[0.22em] text-teal-200/80 uppercase">Experience</h2>
-      <div class="mt-6 grid gap-8 md:grid-cols-2 md:gap-x-12">
+      <div class="mt-6 grid gap-6 md:grid-cols-2 md:gap-x-12">
         {
           jobs.map((job) => (
             <article class="relative border-l border-white/10 pl-5">
@@ -239,11 +216,7 @@ const projects = [
               <p class="text-xs tracking-wide text-zinc-500">{job.dates}</p>
               <h3 class="mt-1 text-base font-medium text-zinc-50">{job.role}</h3>
               <p class="text-sm text-zinc-400">{job.company}</p>
-              <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-zinc-300">
-                {job.points.map((point) => (
-                  <li class="pl-0">{point}</li>
-                ))}
-              </ul>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-300">{job.summary}</p>
             </article>
           ))
         }
