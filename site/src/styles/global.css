@@ -168,8 +168,8 @@ body {
 }
 
 .orbit {
-  width: 260px;
-  height: 64px;
+  width: min(100%, 320px);
+  height: 72px;
   margin-bottom: 4px;
   perspective: 900px;
   flex: none;
@@ -186,15 +186,16 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 48px;
-  margin: -13px 0 0 -24px;
+  width: 92px;
+  margin: -13px 0 0 -46px;
   border: 1px solid rgba(94, 234, 212, 0.4);
   border-radius: 999px;
   background: rgba(8, 16, 18, 0.86);
   padding: 3px 0;
   text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 10px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
   color: #d9fff6;
   animation: chip-orbit 32s linear infinite;
   animation-delay: calc(var(--i) * -4s);
@@ -206,10 +207,10 @@ body {
 
 @keyframes chip-orbit {
   from {
-    transform: rotateY(0deg) translateZ(112px) rotateY(0deg);
+    transform: rotateY(0deg) translateZ(128px) rotateY(0deg);
   }
   to {
-    transform: rotateY(360deg) translateZ(112px) rotateY(-360deg);
+    transform: rotateY(360deg) translateZ(128px) rotateY(-360deg);
   }
 }
 

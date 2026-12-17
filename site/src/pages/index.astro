@@ -80,12 +80,12 @@ const schools = [
 const skillGroups = [
   { label: 'Languages', items: ['Golang', 'Python', 'TypeScript', 'Java', 'C', 'C++'] },
   {
-    label: 'Web',
+    label: 'Web Development',
     items: ['HTML5', 'React.js', 'Node.js', 'Three.js', 'CSS', 'GraphQL', 'Django', 'Flask', 'Redux.js', 'Angular'],
   },
   { label: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Firebase'] },
   {
-    label: 'Platforms',
+    label: 'Cloud & Tools',
     items: ['Kubernetes', 'Docker', 'GCP', 'AWS', 'Azure', 'Android', 'Git', 'Ajax', 'Sass', 'Bash'],
   },
 ];
@@ -258,7 +258,7 @@ const projects = [
         <div class="orbit" data-orbit aria-hidden="true">
           <div class="orbit-ring">
             {
-              ['Go', 'TS', 'React', 'Py', 'K8s', 'AWS', 'Node', 'SQL'].map((label, index) => (
+              ['Go', 'Python', 'TypeScript', 'React', 'Three.js', 'Kubernetes', 'PostgreSQL', 'AWS'].map((label, index) => (
                 <span style={`--i: ${index}`}>{label}</span>
               ))
             }
