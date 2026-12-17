@@ -1,0 +1,89 @@
+<div class="bento relative flex h-full flex-col items-center justify-center overflow-hidden px-5 py-6 lg:col-span-5">
+  <p class="text-[11px] font-medium tracking-[0.22em] text-teal-200/80 uppercase">Location</p>
+  <div class="relative mt-3 aspect-square w-[min(100%,230px)]">
+    <div class="globe-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="globe-fallback absolute inset-[8%]" aria-hidden="true"></div>
+    <canvas id="globe-canvas" class="absolute inset-0 opacity-0" aria-hidden="true"></canvas>
+  </div>
+  <p class="mt-2 text-lg font-medium tracking-tight text-zinc-100">San Jose, CA</p>
+</div>
+
+<script>
+  const canvas = document.querySelector('#globe-canvas');
+  if (canvas instanceof HTMLCanvasElement && canvas.dataset.booted !== '1') {
+    canvas.dataset.booted = '1';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const boot = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      boot.disconnect();
+      void mount();
+    }, { rootMargin: '180px' });
+    boot.observe(canvas);
+
+    async function mount() {
+      try {
+        const { default: createGlobe } = await import('cobe');
+        const rect = canvas.getBoundingClientRect();
+        const size = Math.max(160, Math.round(rect.width));
+        const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 720 ? 1.5 : 2);
+        let phi = 0.85;
+        let onScreen = true;
+        let visible = document.visibilityState === 'visible';
+        let frame = 0;
+
+        const globe = createGlobe(canvas, {
+          devicePixelRatio: dpr,
+          width: size,
+          height: size,
+          phi,
+          theta: 0.28,
+          dark: 1,
+          diffuse: 1.15,
+          mapSamples: window.innerWidth < 720 ? 4500 : 7000,
+          mapBrightness: 5.5,
+          baseColor: [0.15, 0.22, 0.24],
+          markerColor: [0.48, 0.95, 0.88],
+          glowColor: [0.08, 0.28, 0.26],
+          markerElevation: 0,
+          markers: [{ location: [37.3382, -121.8863], size: 0.06 }],
+        });
+
+        const draw = () => {
+          globe.update({ phi });
+        };
+        const loop = () => {
+          frame = 0;
+          if (!onScreen || !visible) return;
+          if (!reduce) phi += 0.0024;
+          draw();
+          if (!reduce) frame = requestAnimationFrame(loop);
+        };
+        const start = () => {
+          if (frame) return;
+          if (reduce || !onScreen || !visible) {
+            draw();
+            return;
+          }
+          frame = requestAnimationFrame(loop);
+        };
+
+        canvas.classList.remove('opacity-0');
+        canvas.closest('.bento')?.querySelector('.globe-fallback')?.classList.add('is-hidden');
+        start();
+
+        const watch = new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting;
+          if (onScreen) start();
+        });
+        watch.observe(canvas);
+        document.addEventListener('visibilitychange', () => {
+          visible = document.visibilityState === 'visible';
+          if (visible) start();
+        });
+      } catch (error) {
+        console.error('Globe failed to load', error);
+      }
+    }
+  }
+</script>
