@@ -1,0 +1,76 @@
+<script is:inline>
+  (() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (!reduce) {
+      const cards = Array.from(document.querySelectorAll('.bento'));
+      cards.forEach((card, index) => {
+        card.classList.add('reveal');
+        card.style.setProperty('--d', Math.min(index, 6) * 55 + 'ms');
+      });
+      const reveal = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('in');
+          reveal.unobserve(entry.target);
+        }
+      }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+      for (const card of cards) {
+        const box = card.getBoundingClientRect();
+        if (box.top < window.innerHeight * 0.94 && box.bottom > 0) card.classList.add('in');
+        else reveal.observe(card);
+      }
+
+      if (fine) {
+        for (const card of cards) {
+          card.addEventListener('pointermove', (event) => {
+            const box = card.getBoundingClientRect();
+            const px = (event.clientX - box.left) / box.width - 0.5;
+            const py = (event.clientY - box.top) / box.height - 0.5;
+            card.classList.add('is-tilting');
+            card.style.transform =
+              'perspective(900px) rotateX(' + (-py * 3.5).toFixed(2) + 'deg) rotateY(' + (px * 4.5).toFixed(2) + 'deg) translateY(-3px)';
+          });
+          card.addEventListener('pointerleave', () => {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+          });
+        }
+      }
+
+      const layers = Array.from(document.querySelectorAll('[data-parallax]'));
+      let parallaxFrame = 0;
+      const paintParallax = () => {
+        parallaxFrame = 0;
+        if (document.hidden) return;
+        const y = window.scrollY || 0;
+        for (const layer of layers) {
+          const speed = Number(layer.getAttribute('data-parallax')) || 0;
+          layer.style.translate = '0 ' + Math.round(y * speed) + 'px';
+        }
+      };
+      const requestParallax = () => {
+        if (parallaxFrame) return;
+        parallaxFrame = requestAnimationFrame(paintParallax);
+      };
+      window.addEventListener('scroll', requestParallax, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) requestParallax();
+      });
+    }
+
+    const orbits = Array.from(document.querySelectorAll('[data-orbit]'));
+    if (orbits.length) {
+      const watch = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('is-paused', !entry.isIntersecting || reduce);
+        }
+      });
+      for (const orbit of orbits) {
+        if (reduce) orbit.classList.add('is-paused');
+        watch.observe(orbit);
+      }
+    }
+  })();
+</script>

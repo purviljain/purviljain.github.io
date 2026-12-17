@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Globe from '../components/Globe.astro';
+import HeroShape from '../components/HeroShape.astro';
+import Motion from '../components/Motion.astro';
 
 const title = 'Purvil Jain — Senior Software Engineer at Tesla';
 const description =
@@ -141,9 +143,7 @@ const projects = [
           decoding="async"
           class="h-32 w-32 rounded-2xl object-cover ring-1 ring-white/15 sm:h-36 sm:w-36"
         />
-        <div class="gem mt-4 mr-1 shrink-0" aria-hidden="true">
-          <i></i><i></i><i></i>
-        </div>
+        <HeroShape />
       </div>
       <div class="mt-6">
         <h1 class="text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl">Purvil Jain</h1>
@@ -254,7 +254,17 @@ const projects = [
 
     <section class="bento p-5 sm:p-8 lg:col-span-12" aria-labelledby="skills-heading">
       <h2 id="skills-heading" class="text-[11px] font-medium tracking-[0.22em] text-teal-200/80 uppercase">Skills</h2>
-      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+      <div class="mt-6 flex flex-col items-center gap-6">
+        <div class="orbit" data-orbit aria-hidden="true">
+          <div class="orbit-ring">
+            {
+              ['Go', 'TS', 'React', 'Py', 'K8s', 'AWS', 'Node', 'SQL'].map((label, index) => (
+                <span style={`--i: ${index}`}>{label}</span>
+              ))
+            }
+          </div>
+        </div>
+        <div class="grid w-full flex-1 gap-6 sm:grid-cols-2">
         {
           skillGroups.map((group) => (
             <div>
@@ -267,6 +277,7 @@ const projects = [
             </div>
           ))
         }
+        </div>
       </div>
     </section>
 
@@ -307,4 +318,5 @@ const projects = [
       <a class="underline decoration-white/15 underline-offset-4 hover:text-zinc-300" href="/legacy/">Earlier site</a>
     </footer>
   </main>
+  <Motion />
 </Layout>
